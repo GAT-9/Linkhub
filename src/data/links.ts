@@ -92,22 +92,6 @@ export const SECTIONS: Section[] = [
         color: '#1E88E5',
         keywords: ['atalhos', 'favoritos'],
       },
-      {
-        title: 'Microsoft 365',
-        description: 'Word, Excel e mais',
-        url: 'https://www.microsoft365.com/',
-        icon: 'office',
-        color: '#D83B01',
-        keywords: ['word', 'excel', 'powerpoint', 'outlook', 'office'],
-      },
-      {
-        title: 'Google Workspace',
-        description: 'Documentos e Planilhas',
-        url: 'https://drive.google.com/',
-        icon: 'cloud',
-        color: '#1A73E8',
-        keywords: ['drive', 'docs', 'planilhas', 'gmail', 'google'],
-      },
     ],
   },
   {
