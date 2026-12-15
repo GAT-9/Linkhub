@@ -1,10 +1,3 @@
-import '@fontsource/merriweather/latin-900.css';
-import '@fontsource/nunito-sans/latin-400.css';
-import '@fontsource/nunito-sans/latin-600.css';
-import '@fontsource/nunito-sans/latin-700.css';
-import '@fontsource/nunito-sans/latin-800.css';
-import './style.css';
-
 import { SECTIONS, UPDATED_AT, type LinkItem, type Section } from './data/links';
 import { injectIconSprite, type IconName } from './icons';
 

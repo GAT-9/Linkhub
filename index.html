@@ -7,12 +7,14 @@
     <meta name="theme-color" content="#0B4DA2" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <title>Central de Links | USF Digital</title>
+    <!-- CSS no <head>: evita o "flash" da página sem estilo ao carregar -->
+    <link rel="stylesheet" href="./src/style.css" />
   </head>
   <body>
     <header class="topbar">
       <div class="container topbar__inner">
         <a class="brand" href="./" aria-label="USF Digital, página inicial">
-          <svg class="brand__icon" viewBox="0 0 64 64" aria-hidden="true">
+          <svg class="brand__icon" width="58" height="58" viewBox="0 0 64 64" aria-hidden="true">
             <rect x="22" y="3" width="20" height="58" rx="7" fill="#2F9BF0" />
             <rect x="3" y="22" width="58" height="20" rx="7" fill="#0B4DA2" />
             <rect x="22" y="22" width="20" height="20" fill="#083A80" />
@@ -21,7 +23,7 @@
         </a>
 
         <p class="updated">
-          <svg class="icon" aria-hidden="true"><use href="#i-calendar" /></svg>
+          <svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-calendar" /></svg>
           <span>Atualizado em <time id="updated-at"></time></span>
         </p>
       </div>
@@ -41,7 +43,7 @@
 
           <form class="search" role="search" onsubmit="return false">
             <label class="sr-only" for="search-input">Buscar por um sistema ou ferramenta</label>
-            <svg class="icon search__icon" aria-hidden="true"><use href="#i-search" /></svg>
+            <svg class="icon search__icon" width="24" height="24" aria-hidden="true"><use href="#i-search" /></svg>
             <input
               id="search-input"
               class="search__input"
