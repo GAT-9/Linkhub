@@ -1,17 +1,11 @@
 import { SECTIONS, UPDATED_AT, type LinkItem, type Section } from './data/links';
 import { injectIconSprite, type IconName } from './icons';
 
-/** Quantos cartões cada seção mostra antes do "Ver todos". */
-const VISIBLE_PER_SECTION = 4;
-
 const sectionsRoot = document.querySelector<HTMLDivElement>('#sections')!;
 const searchInput = document.querySelector<HTMLInputElement>('#search-input')!;
 const emptyState = document.querySelector<HTMLParagraphElement>('#empty-state')!;
 const emptyTerm = document.querySelector<HTMLElement>('#empty-term')!;
 const updatedAt = document.querySelector<HTMLTimeElement>('#updated-at')!;
-
-/** Seções que o usuário expandiu com "Ver todos". */
-const expanded = new Set<string>();
 
 // ---------- utilitários ----------
 
@@ -78,17 +72,7 @@ function renderCard(item: LinkItem): string {
     </li>`;
 }
 
-function renderSection(section: Section, items: LinkItem[], searching: boolean): string {
-  const isExpanded = searching || expanded.has(section.id);
-  const visible = isExpanded ? items : items.slice(0, VISIBLE_PER_SECTION);
-  const hasMore = !searching && items.length > VISIBLE_PER_SECTION;
-
-  const toggle = hasMore
-    ? `<button class="section__more" type="button" data-toggle="${section.id}" aria-expanded="${isExpanded}" aria-controls="grid-${section.id}">
-         ${isExpanded ? 'Ver menos' : 'Ver todos'} ${icon('arrow')}
-       </button>`
-    : '';
-
+function renderSection(section: Section, items: LinkItem[]): string {
   return `
     <section class="section" id="${section.id}" aria-labelledby="title-${section.id}">
       <header class="section__header">
@@ -96,12 +80,31 @@ function renderSection(section: Section, items: LinkItem[], searching: boolean):
           ${icon(section.icon, 'icon section__icon')}
           ${escapeHtml(section.title)}
         </h2>
-        ${toggle}
       </header>
-      <ul class="grid" id="grid-${section.id}">
-        ${visible.map(renderCard).join('')}
-      </ul>
+      ${items.length ? renderCarousel(section, items) : '<p class="section__empty">Nada aqui por enquanto.</p>'}
     </section>`;
+}
+
+/**
+ * Fileira de cartões que rola para o lado. As setas só aparecem quando há cartões
+ * escondidos naquele lado, e cada clique passa uma "página" inteira de cartões.
+ */
+function renderCarousel(section: Section, items: LinkItem[]): string {
+  const name = escapeHtml(section.title);
+  return `
+    <div class="carousel">
+      <button class="carousel__arrow carousel__arrow--prev" type="button" data-scroll="-1"
+        aria-controls="grid-${section.id}" aria-label="Voltar para os links anteriores de ${name}" hidden>
+        ${icon('chevron')}
+      </button>
+      <ul class="grid carousel__track" id="grid-${section.id}">
+        ${items.map(renderCard).join('')}
+      </ul>
+      <button class="carousel__arrow carousel__arrow--next" type="button" data-scroll="1"
+        aria-controls="grid-${section.id}" aria-label="Ver os próximos links de ${name}" hidden>
+        ${icon('chevron')}
+      </button>
+    </div>`;
 }
 
 function render(): void {
@@ -110,24 +113,65 @@ function render(): void {
 
   const html = SECTIONS.map((section) => {
     const items = section.items.filter((item) => matches(item, term));
-    return items.length ? renderSection(section, items, searching) : '';
+    // Categoria sem resultado some na busca; vazia de verdade continua visível.
+    if (!items.length && (searching || section.items.length)) return '';
+    return renderSection(section, items);
   }).join('');
 
   sectionsRoot.innerHTML = html;
   emptyState.hidden = html !== '';
   emptyTerm.textContent = searchInput.value.trim();
+
+  sectionsRoot.querySelectorAll<HTMLUListElement>('.carousel__track').forEach((track) => {
+    track.addEventListener('scroll', () => updateArrows(track), { passive: true });
+    updateArrows(track);
+  });
 }
 
-// ---------- eventos ----------
+// ---------- fileira com setas ----------
+
+/** Mostra cada seta só se ainda houver cartões escondidos naquele lado. */
+function updateArrows(track: HTMLElement): void {
+  const carousel = track.parentElement!;
+  const prev = carousel.querySelector<HTMLButtonElement>('.carousel__arrow--prev')!;
+  const next = carousel.querySelector<HTMLButtonElement>('.carousel__arrow--next')!;
+  const maxScroll = track.scrollWidth - track.clientWidth;
+  // Folga de 2px por causa de arredondamentos do navegador.
+  prev.hidden = track.scrollLeft <= 2;
+  next.hidden = track.scrollLeft >= maxScroll - 2;
+
+  // Se a seta clicada sumiu (chegou ao fim), o foco do teclado vai para a outra.
+  const active = document.activeElement;
+  if (active === prev && prev.hidden && !next.hidden) next.focus();
+  if (active === next && next.hidden && !prev.hidden) prev.focus();
+}
+
+/** Quanto rolar por clique: todos os cartões que cabem inteiros na tela de uma vez. */
+function pageWidth(track: HTMLElement): number {
+  const card = track.firstElementChild as HTMLElement | null;
+  if (!card) return track.clientWidth;
+  const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+  const step = card.offsetWidth + gap;
+  const perPage = Math.max(1, Math.floor((track.clientWidth + gap + 1) / step));
+  return perPage * step;
+}
+
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 sectionsRoot.addEventListener('click', (event) => {
-  const button = (event.target as Element).closest<HTMLButtonElement>('[data-toggle]');
-  if (!button) return;
-  const id = button.dataset.toggle!;
-  if (expanded.has(id)) expanded.delete(id);
-  else expanded.add(id);
-  render();
-  document.querySelector<HTMLButtonElement>(`[data-toggle="${id}"]`)?.focus();
+  const arrow = (event.target as Element).closest<HTMLButtonElement>('[data-scroll]');
+  if (!arrow) return;
+  const track = arrow.parentElement!.querySelector<HTMLElement>('.carousel__track')!;
+  const direction = Number(arrow.dataset.scroll);
+  track.scrollBy({
+    left: direction * pageWidth(track),
+    behavior: reducedMotion.matches ? 'auto' : 'smooth',
+  });
+});
+
+// A janela mudou de tamanho (ou o celular girou): recalcula quais setas aparecem.
+window.addEventListener('resize', () => {
+  sectionsRoot.querySelectorAll<HTMLElement>('.carousel__track').forEach(updateArrows);
 });
 
 searchInput.addEventListener('input', render);

@@ -175,7 +175,7 @@ a {
   width: 52%;
   height: 100%;
   object-fit: cover;
-  object-position: center 35%;
+  object-position: center top;
   -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 32%);
   mask-image: linear-gradient(to right, transparent 0%, #000 32%);
 }
@@ -326,32 +326,97 @@ a {
   stroke-width: 2;
 }
 
-.section__more {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 10px;
-  font: inherit;
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--blue-600);
-  background: none;
-  border: 0;
-  border-radius: 8px;
+.section__empty {
+  padding: 22px 20px;
+  font-size: 15px;
+  color: var(--muted);
+  text-align: center;
+  background: var(--surface);
+  border: 1px dashed #c4d7f2;
+  border-radius: var(--radius);
+}
+
+/* ---------- Fileira de cartões com setas ---------- */
+
+.carousel {
+  --per-page: 4;
+  --gap: 16px;
+  position: relative;
+}
+
+.carousel .carousel__track {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - (var(--per-page) - 1) * var(--gap)) / var(--per-page));
+  gap: var(--gap);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  /* espaço para a sombra, o contorno de foco e o "levantar" do cartão não serem cortados */
+  padding: 6px 6px 14px;
+  margin: -6px -6px -14px;
+  scroll-padding-inline: 6px;
+}
+
+.carousel__track::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel__track > li {
+  scroll-snap-align: start;
+}
+
+.carousel__arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: var(--blue-700);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  box-shadow: var(--shadow-md);
   cursor: pointer;
+  transform: translateY(-50%);
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
 }
 
-.section__more .icon {
-  width: 20px;
-  height: 20px;
-  transition: transform 0.15s;
+.carousel__arrow[hidden] {
+  display: none;
 }
 
-.section__more:hover {
-  background: var(--blue-100);
+.carousel__arrow:hover {
+  color: #fff;
+  background: var(--blue-700);
+  border-color: var(--blue-700);
 }
 
-.section__more[aria-expanded='true'] .icon {
+.carousel__arrow .icon {
+  width: 24px;
+  height: 24px;
+  stroke-width: 2.4;
+}
+
+.carousel__arrow--prev {
+  left: -22px;
+}
+
+.carousel__arrow--prev .icon {
+  transform: rotate(90deg);
+}
+
+.carousel__arrow--next {
+  right: -22px;
+}
+
+.carousel__arrow--next .icon {
   transform: rotate(-90deg);
 }
 
@@ -500,6 +565,10 @@ a.card:active {
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .carousel {
+    --per-page: 2;
+  }
 }
 
 @media (max-width: 860px) {
@@ -562,6 +631,20 @@ a.card:active {
 
   .grid {
     grid-template-columns: 1fr;
+  }
+
+  /* celular: um cartão por vez, com um pedaço do próximo aparecendo */
+  .carousel {
+    --gap: 12px;
+  }
+
+  .carousel .carousel__track {
+    grid-auto-columns: 84%;
+  }
+
+  /* no celular passa-se arrastando; as setas cobririam os cartões */
+  .carousel__arrow {
+    display: none;
   }
 
   .section__title {

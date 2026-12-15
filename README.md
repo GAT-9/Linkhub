@@ -29,7 +29,10 @@ Todo o conteúdo fica em [`src/data/links.ts`](src/data/links.ts):
 - `UPDATED_AT` — data exibida no topo ("Atualizado em").
 - `url: ''` — o cartão aparece como **Em breve** e não é clicável.
 - `keywords` — termos extras para a busca (siglas, apelidos).
-- Cada seção mostra 4 cartões; com mais de 4, aparece o botão **Ver todos**.
+- Cada seção é uma fileira de cartões (4 por vez no computador). Com mais cartões do que
+  cabem, aparecem setas que passam a fileira inteira de uma vez; no celular, arrasta-se com o dedo.
+- `items: []` — a categoria continua aparecendo, com o aviso "Nada aqui por enquanto".
 
-A foto do topo é `public/img/usf-fachada.webp` (provisória, recortada do protótipo):
-substitua por uma foto real da unidade, de preferência com pelo menos 1400 px de largura.
+A foto do topo é `public/img/usf-fachada.webp`, gerada a partir de `src/assets/Usf.png`
+(fachada da unidade). Para trocar, substitua o `.webp` (de preferência com pelo menos
+1400 px de largura).

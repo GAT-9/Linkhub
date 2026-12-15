@@ -8,7 +8,7 @@ import type { IconName } from '../icons';
  *
  * - `url` vazia ('')  → o cartão aparece como "Em breve" e não é clicável.
  * - `keywords`        → palavras extras usadas pela busca (siglas, apelidos).
- * - Cada seção mostra até 4 cartões; com mais de 4, aparece o botão "Ver todos".
+ * - Cada seção é uma fileira (4 cartões por vez no computador); com mais, aparecem setas.
  */
 
 /** Data exibida no topo da página (formato AAAA-MM-DD). */
@@ -38,17 +38,9 @@ export const SECTIONS: Section[] = [
     icon: 'monitor',
     items: [
       {
-        title: 'NovoSGA',
-        description: 'Gestão da Unidade',
-        url: '', // TODO: endereço do servidor NovoSGA da unidade
-        icon: 'queue',
-        color: '#1E88E5',
-        keywords: ['fila', 'senha', 'atendimento', 'painel'],
-      },
-      {
         title: 'AcolheSUS',
         description: 'Acolhimento e Atendimento',
-        url: '', // TODO: endereço do AcolheSUS
+        url: 'https://triagem-psicossocial.netlify.app/',
         icon: 'heart',
         color: '#E8590C',
         keywords: ['acolhimento', 'recepção'],
@@ -79,18 +71,18 @@ export const SECTIONS: Section[] = [
       {
         title: 'Fluxograma USF',
         description: 'Mapa de Atendimentos',
-        url: '', // TODO: endereço publicado do projeto Fluxograma-USF
+        url: 'https://fluxograma-usf.netlify.app/',
         icon: 'flow',
         color: '#0B4DA2',
         keywords: ['tuberculose', 'covid', 'arboviroses', 'hanseníase', 'ist', 'hiv', 'toxoplasmose'],
       },
       {
-        title: 'Central de Links',
-        description: 'Atalhos Úteis',
-        url: '', // TODO: página de atalhos úteis
-        icon: 'link',
-        color: '#1E88E5',
-        keywords: ['atalhos', 'favoritos'],
+        title: 'USF Digital',
+        description: 'Página da Unidade',
+        url: 'https://usf-digital.netlify.app/',
+        icon: 'globe',
+        color: '#0B4DA2',
+        keywords: ['landing', 'site', 'unidade', 'apresentação', 'início'],
       },
     ],
   },
@@ -98,39 +90,7 @@ export const SECTIONS: Section[] = [
     id: 'documentos',
     title: 'Documentos',
     icon: 'file',
-    items: [
-      {
-        title: 'Protocolos Clínicos',
-        description: 'Diretrizes e Protocolos',
-        url: '', // TODO
-        icon: 'file',
-        color: '#1565C0',
-        keywords: ['diretrizes', 'pcdt'],
-      },
-      {
-        title: 'Manuais e Guias',
-        description: 'Orientações Técnicas',
-        url: '', // TODO
-        icon: 'book',
-        color: '#1565C0',
-        keywords: ['manual', 'guia', 'tutorial'],
-      },
-      {
-        title: 'Relatórios e Formulários',
-        description: 'Modelos e Relatórios',
-        url: '', // TODO
-        icon: 'clipboard',
-        color: '#1565C0',
-        keywords: ['modelo', 'formulário', 'ficha'],
-      },
-      {
-        title: 'LGPD',
-        description: 'Privacidade e Segurança',
-        url: '', // TODO
-        icon: 'shield',
-        color: '#1565C0',
-        keywords: ['privacidade', 'segurança', 'dados pessoais'],
-      },
-    ],
+    // Vazio por enquanto: a categoria aparece com o aviso "Nada aqui por enquanto".
+    items: [],
   },
 ];
