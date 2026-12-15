@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Central de Links da USF Vereador Durval Samuel de Souza I e II: acesso rápido aos sistemas, ferramentas e documentos da unidade." />
+    <meta name="theme-color" content="#0B4DA2" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>Central de Links | USF Digital</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar__inner">
+        <a class="brand" href="./" aria-label="USF Digital, página inicial">
+          <svg class="brand__icon" viewBox="0 0 64 64" aria-hidden="true">
+            <rect x="22" y="3" width="20" height="58" rx="7" fill="#2F9BF0" />
+            <rect x="3" y="22" width="58" height="20" rx="7" fill="#0B4DA2" />
+            <rect x="22" y="22" width="20" height="20" fill="#083A80" />
+          </svg>
+          <span class="brand__text">USF<br />Digital</span>
+        </a>
+
+        <p class="updated">
+          <svg class="icon" aria-hidden="true"><use href="#i-calendar" /></svg>
+          <span>Atualizado em <time id="updated-at"></time></span>
+        </p>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <img class="hero__photo" src="./img/usf-fachada.webp" alt="" />
+        <div class="container hero__inner">
+          <h1 class="hero__title">
+            Central de Links
+            <span>USF Digital</span>
+          </h1>
+          <p class="hero__lead">
+            Acesse rapidamente os sistemas e ferramentas utilizados na nossa unidade.
+          </p>
+
+          <form class="search" role="search" onsubmit="return false">
+            <label class="sr-only" for="search-input">Buscar por um sistema ou ferramenta</label>
+            <svg class="icon search__icon" aria-hidden="true"><use href="#i-search" /></svg>
+            <input
+              id="search-input"
+              class="search__input"
+              type="search"
+              placeholder="Buscar por um sistema ou ferramenta..."
+              autocomplete="off"
+            />
+            <kbd class="search__hint" aria-hidden="true">/</kbd>
+          </form>
+        </div>
+      </section>
+
+      <div class="container content">
+        <div id="sections"></div>
+        <p id="empty-state" class="empty" hidden>
+          Nenhum resultado para “<strong id="empty-term"></strong>”.
+        </p>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <p class="footer__left">
+          <strong>USF Digital</strong>
+          <span aria-hidden="true">•</span> PET-Saúde Digital
+          <span aria-hidden="true">•</span> GAT 9
+        </p>
+        <p class="footer__right">
+          USF Vereador Durval Samuel de Souza I e II
+          <span class="footer__sep" aria-hidden="true">|</span>
+          Santo Antônio de Jesus - BA
+        </p>
+      </div>
+    </footer>
+
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
